@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ultimate Space Scale</title>
+    <style>
+        body {
+            background-color: #0b0d17;
+            color: #ffffff;
+            font-family: 'Arial Rounded MT Bold', 'Helvetica', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            background-image: radial-gradient(circle, #1b2735 0%, #090a0f 100%);
+        }
+
+        .calc-container {
+            background: rgba(15, 25, 45, 0.95);
+            padding: 30px;
+            border-radius: 25px;
+            border: 3px solid #00d4ff;
+            width: 400px;
+            text-align: center;
+            box-shadow: 0 0 40px rgba(0, 212, 255, 0.4);
+        }
+
+        h2 { color: #00d4ff; margin-bottom: 10px; text-shadow: 2px 2px #000; }
+
+        label { display: block; text-align: left; margin: 10px 0 5px 5px; color: #aaa; font-size: 14px; }
+
+        input, select {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 15px;
+            border-radius: 10px;
+            border: 2px solid #30363d;
+            background: #0d1117;
+            color: white;
+            font-size: 16px;
+            box-sizing: border-box;
+        }
+
+        button {
+            width: 100%;
+            padding: 18px;
+            background: #00d4ff;
+            color: #0d1117;
+            border: none;
+            border-radius: 12px;
+            font-weight: bold;
+            font-size: 20px;
+            cursor: pointer;
+            box-shadow: 0 4px #0088aa;
+        }
+
+        button:active { transform: translateY(4px); box-shadow: 0 0 #0088aa; }
+
+        #resultArea {
+            margin-top: 25px;
+            padding: 20px;
+            background: #161b22;
+            border-radius: 15px;
+            border: 1px dashed #00d4ff;
+        }
+
+        .final-val { font-size: 32px; color: #00ffcc; display: block; margin: 10px 0; }
+    </style>
+</head>
+<body>
+
+<div class="calc-container">
+    <h2>🚀 Space Weight Lab</h2>
+    
+    <label>Amount on Earth:</label>
+    <input type="number" id="userVal" placeholder="Type a number...">
+    
+    <label>Measurement Unit:</label>
+    <select id="unitMenu">
+        <optgroup label="US Customary (Weights)">
+            <option value="Pounds">Pounds (lbs)</option>
+            <option value="Ounces">Ounces (oz)</option>
+            <option value="Tons">Tons (US)</option>
+        </optgroup>
+        <optgroup label="US Customary (Liquids)">
+            <option value="Gallons">Gallons</option>
+            <option value="Quarts">Quarts</option>
+            <option value="Cups">Cups</option>
+            <option value="Fluid Ounces">Fluid Ounces (fl oz)</option>
+        </optgroup>
+        <optgroup label="Metric System (World/Science)">
+            <option value="Kilograms">Kilograms (kg)</option>
+            <option value="Grams">Grams (g)</option>
+            <option value="Liters">Liters (L)</option>
+            <option value="Milliliters">Milliliters (ml)</option>
+        </optgroup>
+    </select>
+
+    <label>Destination Planet:</label>
+    <select id="planetMenu">
+        <option value="0.4">Mercury (0.4x)</option>
+        <option value="0.9">Venus (0.9x)</option>
+        <option value="1.0">Earth (1.0x)</option>
+        <option value="0.4">Mars (0.4x)</option>
+        <option value="2.5">Jupiter (2.5x)</option>
+        <option value="1.1">Saturn (1.1x)</option>
+        <option value="0.8">Uranus (0.8x)</option>
+        <option value="1.2">Neptune (1.2x)</option>
+    </select>
+
+    <button onclick="calculate()">Find Weight!</button>
+
+    <div id="resultArea">
+        <span id="output">Enter your data and fly!</span>
+    </div>
+</div>
+
+<script>
+    function calculate() {
+        const val = document.getElementById('userVal').value;
+        const mult = document.getElementById('planetMenu').value;
+        const unit = document.getElementById('unitMenu').value;
+        const planet = document.getElementById('planetMenu').options[document.getElementById('planetMenu').selectedIndex].text.split(' ')[0];
+
+        if (val > 0) {
+            // Keep the calculation to two decimal places (.00)
+            let total = (val * mult).toFixed(2);
+            
+            document.getElementById('resultArea').innerHTML = 
+                "On " + planet + ", that would weigh:<br>" +
+                "<span class='final-val'>" + total + " " + unit + "</span>";
+        } else {
+            document.getElementById('resultArea').innerHTML = "Please enter a number!";
+        }
+    }
+</script>
+
+</body>
+</html>
